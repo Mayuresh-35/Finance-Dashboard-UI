@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>My Dashboard</h2>
+  <div>
+    <select id="roleSwitch">
+      <option value="viewer">Viewer</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button id="themeToggle">🌙</button>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="card">
+    <p>Total Balance</p>
+    <h3 id="balance">₹0</h3>
+  </div>
+  <div class="card">
+    <p>Income</p>
+    <h3 id="income" class="income">₹0</h3>
+  </div>
+  <div class="card">
+    <p>Expenses</p>
+    <h3 id="expenses" class="expense">₹0</h3>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="chart-box">
+    <h4>Monthly Trend</h4>
+    <canvas id="trendChart"></canvas>
+  </div>
+  <div class="chart-box">
+    <h4>Spending Breakdown</h4>
+    <canvas id="categoryChart"></canvas>
+  </div>
+</section>
+
+<section class="transactions">
+  <h3>Transactions</h3>
+
+  <input type="text" id="search" placeholder="Search transactions..." />
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="txnTable"></tbody>
+  </table>
+
+  <button id="addBtn" class="hidden">+ Add Transaction</button>
+</section>
+
+<section class="insights">
+  <h3>Insights</h3>
+  <ul id="insightsList"></ul>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
